@@ -1,27 +1,55 @@
-BAHTTEXT
+# **BAHTTEXT**
 
-bahttext is a precise and efficient Go package designed to convert high-precision decimal values (leveraging github.com/shopspring/decimal) into their correct Thai currency text representation (Baht Text)
+`bahttext` is a **precise and efficient Go package** designed to convert high-precision decimal values into their correct **Thai currency text representation (Baht Text)**. It leverages [`github.com/shopspring/decimal`](https://github.com/shopspring/decimal) for accurate handling of currency and fractional parts (satang).
 
-Getting Started
+---
 
-✨ Key Features
-Decimal Precision: Utilizes the github.com/shopspring/decimal package for accurate handling of currency and fractional parts (satang).
+## **✨ Key Features**
 
-Large Number Support: Employs math/big to correctly process integers exceeding standard 10 
-18
-  limits (trillions of trillions).
+- **Decimal Precision:** Uses [`shopspring/decimal`](https://github.com/shopspring/decimal) to handle currency amounts accurately, including fractional satang.  
+- **Large Number Support:** Uses `math/big` to correctly process integers beyond `10^18` (trillions of trillions).  
+- **Thai Chunking Logic:** Implements the Thai system of reading numbers in **6-digit blocks**, linking them with the appropriate repetition of the **“ล้าน”** unit (e.g., ล้าน, ล้านล้าน, ล้านล้านล้าน).  
+- **Special Cases Handling:** Correctly handles Thai phonetic rules such as:
+  - **“ยี่สิบ” (yee-sip)** for 20  
+  - **“เอ็ด” (et)** for the final unit digit of the Baht amount  
+- **Currency Formatting:** Automatically appends **“บาท”**, **“สตางค์”**, and **“ถ้วน”** suffixes.  
 
-Thai Chunking Logic: Correctly implements the Thai system of reading numbers in 6-digit blocks and linking them with the appropriate repetition of the "larn" (ล้าน) unit (e.g., ล้าน, ล้านล้าน, ล้านล้านล้าน).
+---
 
-Special Cases: Handles Thai phonetic rules, including "yee-sip" (ยี่สิบ) for the number 20 and "et" (เอ็ด) for the final unit digit of the Baht amount.
+## **Installing**
 
-Currency Formatting: Appends the correct "baht" (บาท) and "satang" (สตางค์), and "thuan" (ถ้วน - exactly) suffixes.
-
-Installing
-This package depends on the decimal library:
-
+```bash
+# ติดตั้ง dependency
 go get github.com/shopspring/decimal
-# Then run: go mod tidy
 
+# tidy โมดูล
+go mod tidy
 
-Usage
+# รันโปรแกรม Go
+go run main.go
+```
+---
+
+## **Usage**
+
+```go
+package main
+
+import (
+    "fmt"
+
+    "github.com/shopspring/decimal"
+    "your_module_path/bahttext"
+)
+
+func main() {
+    // สร้างจำนวนเงิน decimal
+    amount := decimal.NewFromFloat(123456.78)
+
+    // แปลงเป็นคำอ่านไทย
+    text := bahttext.BahtText(amount)
+
+    fmt.Println(text)
+    // Output: หนึ่งแสนสองหมื่นสามพันสี่ร้อยห้าสิบหกบาทเจ็ดสิบแปดสตางค์
+}
+```
